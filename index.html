@@ -3,61 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <title>Feliz Día del Hombre</title>
+
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #0d2b52;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        flex-direction: column;
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d2b52;
+    text-align: center;
+    overflow: hidden;
+}
 
-    #boton {
-        background: #e8e0c8;
-        border: none;
-        padding: 20px 40px;
-        border-radius: 20px;
-        font-size: 20px;
-        color: #1b2a4a;
-        cursor: pointer;
-    }
+#boton {
+    background: #e8e0c8;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-size: 20px;
+    color: #1b2a4a;
+    cursor: pointer;
+    margin-top: 45vh;
+}
 
-    #mensaje {
-        display: none;
-        text-align: center;
-        color: #f3c6ff;
-        margin-top: 20px;
-    }
+#mensaje {
+    display: none;
+    color: #f3c6ff;
+    margin-top: 40px;
+    padding: 20px;
+    line-height: 1.6;
+}
 
-    .flores {
-        margin-top: 20px;
-        font-size: 50px;
+.flor {
+    position: absolute;
+    bottom: -100px;
+    animation: subir 10s linear infinite;
+    font-size: 35px;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
     }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<button id="boton" onclick="mostrar()">apreta aquí</button>
+<button id="boton" onclick="mostrar()">apreta aquí 💙</button>
 
 <div id="mensaje">
     <h1>Feliz 19 de marzo 💙</h1>
     <h2>Feliz Día del Hombre, mi amor</h2>
+
     <p>
-        Gracias por ser tan especial, por cuidarme, hacerme reír  
-        y estar siempre para mí.  
-        Eres mi persona favorita 🫶
+        Hoy no es cualquier día… hoy es el día de la persona que hace mi mundo más bonito, 
+        el día de alguien que llegó a mi vida y la cambió sin que yo me diera cuenta. 🥺💞
     </p>
-    <div class="flores">🌹🚗💙</div>
+
+    <p>
+        Quiero agradecerte por todo… por tu paciencia, por tu cariño, por cada momento 
+        que compartimos y por siempre hacerme sentir especial incluso cuando yo no estoy bien. 🥺❤️
+    </p>
+
+    <p>
+        Me encanta todo de ti… tu forma de ser, tu risa, tus bromas, tu manera de tratarme, 
+        y hasta esos pequeños detalles que solo tú tienes. Eres alguien único y demasiado 
+        importante para mí. ❤️‍🩹
+    </p>
+
+    <p>
+        A veces no sé cómo explicarlo, pero contigo me siento en paz, me siento feliz, 
+        me siento yo misma… y eso vale demasiado para mí. 🥺💖
+    </p>
+
+    <p>
+        Gracias por existir, por estar en mi vida y por hacerme sentir tantas cosas bonitas. 
+        De verdad no cambiaría nada de ti y quiero pasar el resto de mi vida a tu lado💙
+    </p>
+
+    <p>
+        Te amo mucho mi chiquito hermoso 🥺❤️
+    </p>
 </div>
+
+<!-- CANCIÓN -->
+<iframe width="0" height="0" 
+src="https://www.youtube.com/embed/PXGycbkbtW0?autoplay=1&loop=1&playlist=PXGycbkbtW0" 
+frameborder="0" allow="autoplay">
+</iframe>
 
 <script>
 function mostrar() {
     document.getElementById("boton").style.display = "none";
     document.getElementById("mensaje").style.display = "block";
+    crearFlores();
+}
+
+function crearFlores() {
+    setInterval(() => {
+        let flor = document.createElement("div");
+        flor.className = "flor";
+        flor.innerHTML = "🏎️🌸";
+        flor.style.left = Math.random() * 100 + "vw";
+        flor.style.animationDuration = (Math.random() * 5 + 6) + "s";
+        document.body.appendChild(flor);
+
+        setTimeout(() => {
+            flor.remove();
+        }, 10000);
+    }, 400);
 }
 </script>
 
